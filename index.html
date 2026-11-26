@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chase Builds Effects</title>
+<meta name="description" content="Six live WebGPU backgrounds for small business sites, built on vgpu by Chase Builds.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--panel:#0d0d0d;--line:#1f1f1f;--line-2:#2c2c2c;--txt:#ededed;--dim:#8f8f8f;--chip:#1a1a1a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(5,5,5,.85),transparent)}
+.crumb{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--txt);color:var(--bg);font:600 10px Geist,sans-serif;letter-spacing:-.02em}
+.slash{color:#444}
+.word{font:20px/1 "Instrument Serif",Georgia,serif}
+.bar nav{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--line-2);background:var(--bg);font-size:12.5px;font-weight:500;text-decoration:none}
+.pill.solid{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;background:radial-gradient(60% 50% at 70% 40%,#3a2418,#050505 70%)}
+.hero{position:relative;z-index:1;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px max(20px,calc((100% - 1160px) / 2)) 40px;pointer-events:none}
+.hero h1{margin:0;font:400 clamp(72px,16vw,148px)/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.hero h2{margin:14px 0 18px;font-weight:500;font-size:clamp(22px,4.4vw,34px);line-height:1.15;letter-spacing:-.02em;max-width:16ch}
+.tabs{display:flex;gap:6px 8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);pointer-events:auto}
+.tabs button{all:unset;cursor:pointer;padding:6px 0}
+.tabs button[aria-selected=true]{color:var(--txt);font-weight:600}
+.tabs span{color:#444;padding:6px 0}
+.cmd{margin-top:8px;font:12.5px "Geist Mono",monospace;pointer-events:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cmd button{all:unset;cursor:pointer;color:var(--dim);font-family:Geist,sans-serif;padding:6px 0}
+.now{margin-top:24px;font-size:12px;color:var(--dim);max-width:46ch}
+.ex{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line)}
+.ex-in{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:64px 20px 96px}
+.side{position:sticky;top:72px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.side a{padding:6px 0;font-size:12.5px;font-weight:500;color:var(--dim);text-decoration:none}
+.side a:hover,.side a[aria-current=true]{color:var(--txt)}
+.ex h3{margin:0;font-weight:600;font-size:clamp(28px,5vw,36px);letter-spacing:-.03em}
+.ex .sub{margin:8px 0 28px;color:var(--dim);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:#555}
+.card[aria-pressed=true]{border-color:#ededed;box-shadow:0 0 0 1px #ededed}
+.card[aria-pressed=true] b::after{content:"  Running";font:500 11px Geist,sans-serif;color:#8f8f8f}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111}
+.card .body{padding:12px 14px 14px}
+.card b{display:block;font-weight:600;font-size:14px}
+.card p{margin:4px 0 10px;color:var(--dim);font-size:12.5px;line-height:1.45}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line-2)}
+.use{margin-top:48px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow-x:auto}
+.use pre{margin:0;font:12.5px/1.6 "Geist Mono",monospace;color:#cfcfcf}
+footer{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:24px 20px calc(24px + env(safe-area-inset-bottom));color:var(--dim);font-size:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.2s;z-index:20;background:var(--txt);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:500;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+  .ex-in{grid-template-columns:minmax(0,1fr);gap:0;padding:44px 16px 72px}
+  .side{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .bar .pill:not(.solid){display:none}
+  .hero{padding:88px 16px 40px;justify-content:flex-end}
+}
+@media (prefers-reduced-motion:reduce){.card,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="crumb" href="https://chasebuilds.github.io"><span class="mark">CB</span><span class="slash">/</span><span class="word">effects</span></a>
+  <nav><a class="pill" href="#examples">Examples</a><a class="pill" href="https://github.com/chasebuilds/webgpu-hero-effects">GitHub</a><a class="pill solid" href="https://chasebuilds.github.io">Chase Builds</a></nav>
+</header>
+
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <h1>effects</h1>
+  <h2>Live backgrounds that make a small site stand out.</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="cmd"><code id="snippet"></code><button id="copy" type="button">Copy</button></div>
+  <p class="now" id="now"></p>
+</section>
+
+<section class="ex" id="examples">
+  <div class="ex-in">
+    <nav class="side" id="side" aria-label="Effects"></nav>
+    <div>
+      <h3>Examples</h3>
+      <p class="sub">Six fullscreen WebGPU shaders built on <a href="https://vgpu.sh">vgpu</a>. Tap one to run it behind the page, then move your mouse or drag a finger to steer it.</p>
+      <div class="grid" id="grid"></div>
+      <div class="use"><pre>&lt;canvas id="hero" style="background:#1b1714"&gt;&lt;/canvas&gt;
+&lt;script type="module"&gt;
+  import { mountHero } from "https://chasebuilds.github.io/webgpu-hero-effects/hero.js";
+  mountHero(document.getElementById("hero"), "embers");
+&lt;/script&gt;</pre></div>
+    </div>
+  </div>
+</section>
+<footer>Built by Chase Builds on <a href="https://github.com/vercel-labs/vgpu">vgpu</a> (MIT, by Vercel Labs). Browsers without WebGPU see a still gradient.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { EFFECTS } from "./effects.js";
+import { mountHero } from "./hero.js";
+const TAGS = { aurora: ["fbm", "bands", "warm"], glass: ["metaballs", "pointer"], embers: ["particles", "hash grid"], prism: ["light", "pointer"], periwinkle: ["backdrop", "light"], periwinkleNight: ["backdrop", "dark"] };
+const $ = (id) => document.getElementById(id);
+const keys = Object.keys(EFFECTS);
+let hero, current;
+const snippetFor = (k) => `mountHero(canvas, "${k}")`;
+function choose(k, scroll) {
+  current = k;
+  if (hero) hero.use(k);
+  else $("c").style.background = `center / cover url(thumbs/${k}.jpg), #050505`;
+  for (const c of $("grid").children) c.setAttribute("aria-pressed", c.dataset.k === k);
+  for (const b of $("tabs").querySelectorAll("button")) b.setAttribute("aria-selected", b.dataset.k === k);
+  for (const a of $("side").children) a.setAttribute("aria-current", a.dataset.k === k);
+  $("snippet").textContent = snippetFor(k);
+  $("now").textContent = hero ? `Now running: ${EFFECTS[k].name}. ${EFFECTS[k].blurb}` : `This browser can't run WebGPU, so you are seeing a still of ${EFFECTS[k].name}. Open in Chrome or Edge to see it move.`;
+  history.replaceState(null, "", "#" + k);
+  if (scroll) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+keys.forEach((k, i) => {
+  const e = EFFECTS[k];
+  if (i) $("tabs").insertAdjacentHTML("beforeend", "<span>·</span>");
+  const t = document.createElement("button");
+  t.type = "button"; t.role = "tab"; t.dataset.k = k; t.textContent = e.name; t.onclick = () => choose(k);
+  $("tabs").append(t);
+  const a = document.createElement("a");
+  a.href = "#" + k; a.dataset.k = k; a.textContent = e.name;
+  a.onclick = (ev) => { ev.preventDefault(); choose(k, true); };
+  $("side").append(a);
+  const c = document.createElement("button");
+  c.type = "button"; c.className = "card"; c.dataset.k = k;
+  c.innerHTML = `<img src="thumbs/${k}.jpg" alt="" loading="lazy" width="640" height="400"><div class="body"><b>${e.name}</b><p>${e.blurb}</p><div class="tags">${TAGS[k].map((t) => `<i>${t}</i>`).join("")}</div></div>`;
+  c.onclick = () => choose(k, true);
+  $("grid").append(c);
+});
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(snippetFor(current)); } catch {}
+  $("toast").textContent = "Copied"; $("toast").classList.add("on");
+  setTimeout(() => $("toast").classList.remove("on"), 1200);
+};
+const start = keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : "prism";
+try { hero = await mountHero($("c"), start); } catch (err) { console.error(err); }
+choose(start);
+</script>
+</body>
+</html>
